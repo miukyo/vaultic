@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from 'solid-js'
+import { createMemo, createSignal, For, onSettled, Show } from 'solid-js'
 import {
   AlertDialog,
   AlertDialogBackdrop,
@@ -33,7 +33,43 @@ function formatDate(ts: number): string {
 export function NotesView(props: NotesViewProps) {
   const [query, setQuery] = createSignal('')
   const [selectedId, setSelectedId] = createSignal<string | null>(props.entries[0]?.id ?? null)
+  const [mobilePane, setMobilePane] = createSignal<'list' | 'editor'>('list')
   const [deleteTarget, setDeleteTarget] = createSignal<NoteEntry | null>(null)
+  let pushedHistory = false
+
+  const isMobile = () =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 779px)').matches
+
+  const openNote = (id: string) => {
+    setSelectedId(id)
+    if (isMobile() && mobilePane() !== 'editor') {
+      window.history.pushState({ vaulticNote: id }, '')
+      pushedHistory = true
+    }
+    setMobilePane('editor')
+  }
+
+  const closeMobileEditor = () => {
+    if (pushedHistory) {
+      pushedHistory = false
+      window.history.back()
+      return
+    }
+    setMobilePane('list')
+  }
+
+  onSettled(() => {
+    const onPopState = () => {
+      if (mobilePane() === 'editor') {
+        pushedHistory = false
+        setMobilePane('list')
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+    }
+  })
 
   const filteredIds = createMemo(() => {
     const q = query().trim().toLowerCase()
@@ -47,7 +83,6 @@ export function NotesView(props: NotesViewProps) {
       : sorted
     return list.map((n) => n.id)
   })
-
 
   const selected = createMemo(() => {
     const id = selectedId()
@@ -64,7 +99,7 @@ export function NotesView(props: NotesViewProps) {
       updatedAt: now,
     }
     props.onSave(entry)
-    setSelectedId(entry.id)
+    openNote(entry.id)
   }
 
   props.onRegisterNewTrigger?.(createNote)
@@ -96,8 +131,8 @@ export function NotesView(props: NotesViewProps) {
         </div>
       }
     >
-      <div class="notes-layout">
-        <div class="stack">
+      <div class="notes-layout" data-mobile-pane={mobilePane()}>
+        <div class="stack notes-list-pane">
           <div class="search-wrap">
             <SearchIcon />
             <Input
@@ -119,7 +154,7 @@ export function NotesView(props: NotesViewProps) {
                       <button
                         type="button"
                         class={`list-row list-row--interactive ${selected()?.id === id ? 'list-row--selected' : ''}`}
-                        onClick={() => setSelectedId(id)}
+                        onClick={() => openNote(id)}
                       >
                         <div class="list-row-main">
                           <span class="list-row-title">{item().title || 'Untitled'}</span>
@@ -136,7 +171,16 @@ export function NotesView(props: NotesViewProps) {
 
         <Show when={selected()}>
           {(note) => (
-            <div class="note-workspace">
+            <div class="note-workspace view-enter">
+              <button
+                type="button"
+                class="notes-back-btn"
+                onClick={closeMobileEditor}
+              >
+                <span aria-hidden="true">‹</span>
+                <span>Notes</span>
+              </button>
+
               <div class="row-between">
                 <input
                   type="text"
@@ -192,6 +236,7 @@ export function NotesView(props: NotesViewProps) {
                   props.onDelete(target.id)
                   props.onNotify('Note deleted', target.title || 'Untitled')
                   setSelectedId(null)
+                  if (isMobile()) closeMobileEditor()
                 }
                 setDeleteTarget(null)
               }}

@@ -8,7 +8,7 @@ const SETTINGS_KEY = 'app-settings'
 
 export const DEFAULT_SETTINGS: AppSettings = {
   autoLockMinutes: 5,
-  lockOnHidden: true,
+  lockOnHidden: false,
   driveFileId: null,
   lastSyncedAt: null,
 }
