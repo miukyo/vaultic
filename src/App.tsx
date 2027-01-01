@@ -336,6 +336,22 @@ export function App() {
     notify('Encrypted backup exported', 'Store this file somewhere safe.')
   }
 
+  const handleRestoreFromDrive = async () => {
+    const token = await requestDriveToken(true)
+    setDriveConnected(hasActiveDriveToken())
+    const found = await findDriveVaultFile(token)
+    if (!found?.id) {
+      throw new Error('No Vaultic backup found in your Google Drive app data folder.')
+    }
+    const remoteEnv = await downloadDriveEnvelope(token, found.id)
+    await saveEncryptedVault(remoteEnv)
+    setEnvelope(remoteEnv)
+    setHasVault(true)
+    setOnboardingStarted(false)
+    handleUpdateSettings({ driveFileId: found.id, lastSyncedAt: Date.now() })
+    notify('Backup restored', 'Enter your PIN to unlock.')
+  }
+
   const handleImportBackup = async (imported: EncryptedEnvelope) => {
     await saveEncryptedVault(imported)
     setEnvelope(imported)
@@ -446,7 +462,9 @@ export function App() {
               when={hasVault() || onboardingStarted()}
               fallback={
                 <LandingPage
+                  online={online()}
                   onGetStarted={() => setOnboardingStarted(true)}
+                  onRestoreDrive={handleRestoreFromDrive}
                   onImportBackup={handleImportBackup}
                   onNotify={notify}
                 />

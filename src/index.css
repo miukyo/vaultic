@@ -857,12 +857,13 @@
     left: 50%;
     transform: translateX(-50%);
     width: fit-content;
-    max-width: min(320px, calc(100vw - 32px));
+    min-width: 220px;
+    max-width: min(380px, calc(100vw - 32px));
     @apply flex flex-col items-center gap-1.5 pointer-events-none;
   }
 
   [data-slot="toast"] {
-    @apply pointer-events-auto flex items-center justify-between gap-2 px-3.5 py-2;
+    @apply pointer-events-auto flex items-center justify-center text-center gap-2 px-4 py-2.5;
     border-radius: var(--radius-pill);
     background: var(--glass-bg);
     -webkit-backdrop-filter: saturate(180%) blur(24px);

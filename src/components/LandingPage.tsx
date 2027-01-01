@@ -1,15 +1,34 @@
+import { createSignal } from 'solid-js'
 import { Button } from '@ui-sdk/solid/button'
 import { isEncryptedEnvelope } from '../lib/crypto'
 import type { EncryptedEnvelope } from '../lib/types'
-import { KeyIcon, NoteIcon, ShieldIcon, UploadIcon } from './Icons'
+import { CloudIcon, KeyIcon, NoteIcon, ShieldIcon, UploadIcon } from './Icons'
 
 interface LandingPageProps {
+  online: boolean
   onGetStarted: () => void
+  onRestoreDrive: () => Promise<void>
   onImportBackup: (envelope: EncryptedEnvelope) => Promise<void>
   onNotify: (title: string, description?: string) => void
 }
 
 export function LandingPage(props: LandingPageProps) {
+  const [restoring, setRestoring] = createSignal(false)
+
+  const handleRestoreDrive = async () => {
+    setRestoring(true)
+    try {
+      await props.onRestoreDrive()
+    } catch (err) {
+      props.onNotify(
+        'Drive restore failed',
+        err instanceof Error ? err.message : undefined,
+      )
+    } finally {
+      setRestoring(false)
+    }
+  }
+
   const handleImportFile = async (e: Event) => {
     const input = e.currentTarget as HTMLInputElement
     const file = input.files?.[0]
@@ -73,12 +92,19 @@ export function LandingPage(props: LandingPageProps) {
           <Button data-variant="solid" onClick={props.onGetStarted}>
             Get Started
           </Button>
+          <Button
+            disabled={!props.online || restoring()}
+            onClick={() => void handleRestoreDrive()}
+          >
+            <CloudIcon size={16} />
+            <span>{restoring() ? 'Restoring…' : 'Restore from Google Drive'}</span>
+          </Button>
           <label
             data-slot="button"
             style={{ cursor: 'pointer', 'justify-content': 'center' }}
           >
             <UploadIcon size={16} />
-            <span>Restore Backup</span>
+            <span>Restore Backup File</span>
             <input
               type="file"
               accept="application/json,.json"
