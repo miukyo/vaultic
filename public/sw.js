@@ -1,5 +1,16 @@
-const CACHE_NAME = 'vaultic-shell-v9'
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/privacy.html', '/terms.html']
+const CACHE_NAME = 'vaultic-shell-v11'
+const APP_SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/icon.svg',
+  '/pwa-192x192.png',
+  '/pwa-512x512.png',
+  '/maskable-512x512.png',
+  '/apple-touch-icon.png',
+  '/privacy.html',
+  '/terms.html',
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

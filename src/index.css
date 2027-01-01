@@ -262,8 +262,8 @@
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(to bottom, var(--header-tint) 0%, transparent 100%);
-    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
   }
@@ -304,8 +304,8 @@
     @apply grid grid-cols-4 p-1.5 overflow-hidden;
     border-radius: var(--radius-pill);
     background: var(--glass-bg);
-    backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
     box-shadow: var(--shadow-float);
     touch-action: none;
     user-select: none;
@@ -779,8 +779,8 @@
   [data-slot="alert-dialog-backdrop"] {
     @apply fixed inset-0 z-60;
     background: var(--backdrop);
-    backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     transition: opacity 260ms var(--ease-smooth);
   }
 
@@ -863,8 +863,8 @@
     @apply pointer-events-auto flex items-center justify-between gap-2 px-3.5 py-2;
     border-radius: var(--radius-pill);
     background: var(--glass-bg);
-    backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
     box-shadow: var(--shadow-float);
     color: var(--label);
     animation: toast-bounce var(--dur-spring) var(--ease-spring) both;

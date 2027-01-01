@@ -2,18 +2,57 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Vaultic" />
-    <meta name="description" content="Zero-knowledge offline vault for 2FA codes, passwords, and Markdown notes." />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://thesvg.org; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://thesvg.org; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self';" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow" />
+
+    <title>Vaultic — Zero-Knowledge Offline Vault</title>
+    <meta
+      name="description"
+      content="Zero-knowledge, offline-first PWA vault for 2FA codes, passwords, and Markdown notes. Encrypted locally with AES-256-GCM."
+    />
+    <link rel="canonical" href="https://vaultic.zaidly.my.id/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vaultic" />
+    <meta property="og:title" content="Vaultic — Zero-Knowledge Offline Vault" />
+    <meta
+      property="og:description"
+      content="2FA codes, passwords, and Markdown notes — encrypted offline on your device with optional Google Drive sync."
+    />
+    <meta property="og:url" content="https://vaultic.zaidly.my.id/" />
+    <meta property="og:image" content="https://vaultic.zaidly.my.id/pwa-512x512.png" />
+    <meta property="og:image:alt" content="Vaultic logo" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Vaultic — Zero-Knowledge Offline Vault" />
+    <meta
+      name="twitter:description"
+      content="2FA codes, passwords, and Markdown notes — encrypted offline on your device with optional Google Drive sync."
+    />
+    <meta name="twitter:image" content="https://vaultic.zaidly.my.id/pwa-512x512.png" />
+    <meta name="twitter:image:alt" content="Vaultic logo" />
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://thesvg.org; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://thesvg.org; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self';"
+    />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Vaultic</title>
   </head>
   <body>
     <div id="root"></div>
