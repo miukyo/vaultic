@@ -1,0 +1,19 @@
+{
+  "name": "Vaultic",
+  "short_name": "Vaultic",
+  "description": "Zero-knowledge offline vault for 2FA codes, passwords, and Markdown notes.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f2f2f7",
+  "theme_color": "#0071ec",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
