@@ -50,6 +50,7 @@ import {
   RefreshIcon,
   WifiOffIcon,
 } from './components/Icons'
+import { LandingPage } from './components/LandingPage'
 import { LockScreen } from './components/LockScreen'
 import { LiquidTabBar } from './components/LiquidTabBar'
 import { NotesView } from './components/NotesView'
@@ -74,6 +75,7 @@ export function App() {
 
   const [booted, setBooted] = createSignal(false)
   const [hasVault, setHasVault] = createSignal(false)
+  const [onboardingStarted, setOnboardingStarted] = createSignal(false)
   const [envelope, setEnvelope] = createSignal<EncryptedEnvelope | null>(null)
   const [vaultKey, setVaultKey] = createSignal<CryptoKey | null>(null)
   const [vaultSalt, setVaultSalt] = createSignal<Uint8Array<ArrayBuffer> | null>(null)
@@ -440,12 +442,23 @@ export function App() {
         <Show
           when={isUnlocked()}
           fallback={
-            <LockScreen
-              hasVault={hasVault()}
-              onCreate={handleCreate}
-              onUnlock={handleUnlock}
-              onImportBackup={handleImportBackup}
-            />
+            <Show
+              when={hasVault() || onboardingStarted()}
+              fallback={
+                <LandingPage
+                  onGetStarted={() => setOnboardingStarted(true)}
+                  onImportBackup={handleImportBackup}
+                  onNotify={notify}
+                />
+              }
+            >
+              <LockScreen
+                hasVault={hasVault()}
+                onCreate={handleCreate}
+                onUnlock={handleUnlock}
+                onImportBackup={handleImportBackup}
+              />
+            </Show>
           }
         >
           <div class="app-shell">
@@ -501,7 +514,7 @@ export function App() {
                       }}
                     >
                       <DownloadIcon size={16} />
-                      <span>Install</span>
+                      <span class="toolbar-label-hide-xs">Install</span>
                     </Button>
                   </Show>
                 </div>

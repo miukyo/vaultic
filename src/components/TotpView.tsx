@@ -401,34 +401,40 @@ export function TotpView(props: TotpViewProps) {
                 entry.period - (Math.floor(nowMs() / 1000) % entry.period)
               const code = () => codes()[entry.id] ?? '------'
               return (
-                <div class="list-row">
-                  <ServiceLogo name={entry.issuer} />
-                  <div class="list-row-main">
-                    <span class="list-row-title">{entry.issuer}</span>
-                    <span class="list-row-subtitle">{entry.label}</span>
+                <div class="list-row totp-row">
+                  <div class="totp-row-head">
+                    <ServiceLogo name={entry.issuer} />
+                    <div class="list-row-main">
+                      <span class="list-row-title">{entry.issuer}</span>
+                      <span class="list-row-subtitle">{entry.label}</span>
+                    </div>
                   </div>
-                  <div class="list-row-actions">
-                    <span
-                      class={`totp-code ${remaining() <= 5 ? 'totp-code--expiring' : ''}`}
-                      aria-live="off"
-                    >
-                      {formatTotpCode(code())}
-                    </span>
-                    <CountdownRing remaining={remaining()} period={entry.period} />
-                    <Button
-                      data-variant="icon"
-                      aria-label={`Copy code for ${entry.issuer}`}
-                      onClick={() => void handleCopy(entry)}
-                    >
-                      {copiedId() === entry.id ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
-                    </Button>
-                    <Button
-                      data-variant="icon"
-                      aria-label={`Delete ${entry.issuer}`}
-                      onClick={() => setDeleteTarget(entry)}
-                    >
-                      <TrashIcon size={18} />
-                    </Button>
+                  <div class="totp-row-controls">
+                    <div class="totp-code-group">
+                      <span
+                        class={`totp-code ${remaining() <= 5 ? 'totp-code--expiring' : ''}`}
+                        aria-live="off"
+                      >
+                        {formatTotpCode(code())}
+                      </span>
+                      <CountdownRing remaining={remaining()} period={entry.period} />
+                    </div>
+                    <div class="list-row-actions">
+                      <Button
+                        data-variant="icon"
+                        aria-label={`Copy code for ${entry.issuer}`}
+                        onClick={() => void handleCopy(entry)}
+                      >
+                        {copiedId() === entry.id ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
+                      </Button>
+                      <Button
+                        data-variant="icon"
+                        aria-label={`Delete ${entry.issuer}`}
+                        onClick={() => setDeleteTarget(entry)}
+                      >
+                        <TrashIcon size={18} />
+                      </Button>
+                    </div>
                   </div>
                 </div>
               )
