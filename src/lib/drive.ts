@@ -132,6 +132,16 @@ async function driveFetch(url: string, token: string, init?: RequestInit): Promi
   return res
 }
 
+async function driveErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const json = (await res.json()) as { error?: { message?: string } }
+    if (json?.error?.message) return `${fallback} (${res.status}): ${json.error.message}`
+  } catch {
+    // Non-JSON error body.
+  }
+  return `${fallback} (${res.status}).`
+}
+
 export async function findDriveVaultFile(
   token: string,
 ): Promise<{ id: string; modifiedTime?: string } | null> {
@@ -146,7 +156,7 @@ export async function findDriveVaultFile(
     token,
   )
   if (!res.ok) {
-    throw new Error(`Google Drive search failed (${res.status}).`)
+    throw new Error(await driveErrorMessage(res, 'Google Drive search failed'))
   }
   const json = (await res.json()) as { files?: Array<{ id: string; modifiedTime?: string }> }
   return json.files?.[0] ?? null
@@ -161,7 +171,7 @@ export async function downloadDriveEnvelope(
     token,
   )
   if (!res.ok) {
-    throw new Error(`Google Drive download failed (${res.status}).`)
+    throw new Error(await driveErrorMessage(res, 'Google Drive download failed'))
   }
   const json: unknown = await res.json()
   if (!isEncryptedEnvelope(json)) {
@@ -200,7 +210,7 @@ export async function uploadDriveEnvelope(
   })
 
   if (!res.ok) {
-    throw new Error(`Google Drive upload failed (${res.status}).`)
+    throw new Error(await driveErrorMessage(res, 'Google Drive upload failed'))
   }
   const json = (await res.json()) as { id?: string }
   if (!json.id) throw new Error('Google Drive did not return a file ID.')
