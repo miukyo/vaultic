@@ -1,7 +1,6 @@
-const CACHE_NAME = 'vaultic-shell-v12'
+const CACHE_NAME = 'vaultic-shell-v13'
 const APP_SHELL = [
   '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/icon.svg',
   '/pwa-192x192.png',
@@ -14,7 +13,16 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.allSettled(
+        APP_SHELL.map(async (url) => {
+          const response = await fetch(url, { cache: 'reload' })
+          if (response.ok) {
+            await cache.put(url, response)
+          }
+        }),
+      )
+    }),
   )
   self.skipWaiting()
 })
@@ -50,10 +58,10 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy))
+          caches.open(CACHE_NAME).then((cache) => cache.put('/', copy))
           return response
         })
-        .catch(() => caches.match('/index.html')),
+        .catch(() => caches.match('/')),
     )
     return
   }
